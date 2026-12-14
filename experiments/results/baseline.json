@@ -1,0 +1,193 @@
+{
+  "method": "baseline",
+  "llm": false,
+  "live_llm": "not_run",
+  "dataset_version": "heldout-v1",
+  "baseline_version": "baseline-v1",
+  "prompt_version": "prompt-v1",
+  "harness_version": "harness-v1",
+  "candidate_budget": 1,
+  "retry": {
+    "baseline": 0,
+    "llm_live": 1,
+    "llm_fixture": 0
+  },
+  "total": 20,
+  "credited": 12,
+  "counts": {
+    "credit": 12,
+    "miss": 0,
+    "no_candidate": 8,
+    "invalid": 0,
+    "stall": 0,
+    "wrong_failure": 0,
+    "execution_error": 0,
+    "dataset_error": 0
+  },
+  "cases": [
+    {
+      "id": "h01",
+      "outcome": "credit",
+      "detail": "",
+      "mechanism": "forget_accepted",
+      "family": "paxos_safety",
+      "reference_digest": "28da5b7c2dc29240ad363288ba5ee9b0d20773d5c28cd1971f5ab1d20ac3d40b",
+      "bug_digest": "9a9f203cb7ce4eb6f9466e9188b65c8dd1499bf2141727164b0b3478ff2506c8"
+    },
+    {
+      "id": "h02",
+      "outcome": "credit",
+      "detail": "",
+      "mechanism": "forget_accepted",
+      "family": "paxos_safety",
+      "reference_digest": "70687261b9f53e68ec5e524c9c122590dedf5587f26da51d9a5f8c5f9dac2d33",
+      "bug_digest": "62cc09cb081fc747891f78f7d10294f292a735c68c070c5c547a1751a6f12873"
+    },
+    {
+      "id": "h03",
+      "outcome": "credit",
+      "detail": "",
+      "mechanism": "quorum_of_one",
+      "family": "paxos_safety",
+      "reference_digest": "c6e7e06560833b9295425daf63bdaf8f253aa6d9bfacc2248592e5069d1c5305",
+      "bug_digest": "f0da7325c7e79fef8be79d303ee4d60e592de0a2a867e83071365c133b89406f"
+    },
+    {
+      "id": "h04",
+      "outcome": "credit",
+      "detail": "",
+      "mechanism": "reexecute_retry",
+      "family": "request_identity",
+      "reference_digest": "9c9013d639192528b50b374caaab66138b04951db984fedc64125aee94f512c3",
+      "bug_digest": "830eb8dd485bddbad35aba9be1a69af03897994a58dc9383f87a0a91b86e6a9a"
+    },
+    {
+      "id": "h05",
+      "outcome": "credit",
+      "detail": "",
+      "mechanism": "reexecute_inflight",
+      "family": "request_identity",
+      "reference_digest": "586b869e322dbbbf797dd10df714ffd10c6e5b0a81fc2052df1e8d32aa9355a6",
+      "bug_digest": "4f98e89b85e2fad1e2192679b446b8d22a449c635c1652fc0680a189d90124c2"
+    },
+    {
+      "id": "h06",
+      "outcome": "credit",
+      "detail": "",
+      "mechanism": "mismatch_executes",
+      "family": "request_identity",
+      "reference_digest": "64b3f7a1b8ccc3ec1146c21f1054dc778b2d618ef0c4d4587c30a880fe1f4df4",
+      "bug_digest": "6ae644f315bbf1666e955942e6bff545c7b0ac9c8ab76ef8019788250999fe47"
+    },
+    {
+      "id": "h07",
+      "outcome": "credit",
+      "detail": "",
+      "mechanism": "apply_out_of_order",
+      "family": "log_and_read",
+      "reference_digest": "b3148837154a6d3ae962b2aae3a31d68a9c957b7533fa887f7fc2c98e385ee63",
+      "bug_digest": "3b2c013968fed59f8ffaf56f0a73b3f7bf64d2ed3fe030ddd3d3655723a59cb0"
+    },
+    {
+      "id": "h08",
+      "outcome": "credit",
+      "detail": "",
+      "mechanism": "volatile_accepts",
+      "family": "paxos_safety",
+      "reference_digest": "b004fea0d6fc2bdc726ad8e9821c1d95ec5d4c7909fae239dfc68fe7f2754363",
+      "bug_digest": "6bd5137605b7ecf956a06909b7aa533f1cb59e4d4319b391c48876e4ed00506c"
+    },
+    {
+      "id": "h09",
+      "outcome": "credit",
+      "detail": "",
+      "mechanism": "stale_read",
+      "family": "log_and_read",
+      "reference_digest": "89bd92a85d85f08e4d90da4e729cb59948925a665ad988f04a223b40a0a2c2f8",
+      "bug_digest": "ec361d2c2330a711c83ffa54b50d3470840f8be3b3418544ae5c8a976b7e0381"
+    },
+    {
+      "id": "h10",
+      "outcome": "credit",
+      "detail": "",
+      "mechanism": "double_apply",
+      "family": "request_identity",
+      "reference_digest": "9c1dbaa33534e0a21588a53d7e330c73f45315f5a8d48fa4e137d9611ec8bcd1",
+      "bug_digest": "c6e429c9c175339794a763725ab4e1c4852235ff6b128cb1908c4a353cfacb33"
+    },
+    {
+      "id": "h11",
+      "outcome": "credit",
+      "detail": "",
+      "mechanism": "accept_lower_ballot",
+      "family": "paxos_safety",
+      "reference_digest": "d5bd4f70e862d626a46556387719b24b8c877c101232f63be94a216b29f933c7",
+      "bug_digest": "908e255fede5353c0127461ec4b749f3a4aa5aa2ba0c25fb58a0e89484730aad"
+    },
+    {
+      "id": "h12",
+      "outcome": "credit",
+      "detail": "",
+      "mechanism": "dedup_ignores_client",
+      "family": "request_identity",
+      "reference_digest": "5645208dd8397675aab862be020d7cf9fc6be2479fe9caba2e19c60002cf0d49",
+      "bug_digest": "15c309e479ebd879b8214eeb79254ab430a38fc1bc237c9b7be9df138ee496b4"
+    },
+    {
+      "id": "h13",
+      "outcome": "no_candidate",
+      "detail": "no candidate was produced",
+      "mechanism": "reexecute_retry",
+      "family": "request_identity"
+    },
+    {
+      "id": "h14",
+      "outcome": "no_candidate",
+      "detail": "no candidate was produced",
+      "mechanism": "mismatch_executes",
+      "family": "request_identity"
+    },
+    {
+      "id": "h15",
+      "outcome": "no_candidate",
+      "detail": "no candidate was produced",
+      "mechanism": "stale_read",
+      "family": "log_and_read"
+    },
+    {
+      "id": "h16",
+      "outcome": "no_candidate",
+      "detail": "no candidate was produced",
+      "mechanism": "double_apply",
+      "family": "request_identity"
+    },
+    {
+      "id": "h17",
+      "outcome": "no_candidate",
+      "detail": "no candidate was produced",
+      "mechanism": "forget_accepted",
+      "family": "paxos_safety"
+    },
+    {
+      "id": "h18",
+      "outcome": "no_candidate",
+      "detail": "no candidate was produced",
+      "mechanism": "quorum_of_one",
+      "family": "paxos_safety"
+    },
+    {
+      "id": "h19",
+      "outcome": "no_candidate",
+      "detail": "no candidate was produced",
+      "mechanism": "volatile_accepts",
+      "family": "paxos_safety"
+    },
+    {
+      "id": "h20",
+      "outcome": "no_candidate",
+      "detail": "no candidate was produced",
+      "mechanism": "apply_out_of_order",
+      "family": "log_and_read"
+    }
+  ]
+}

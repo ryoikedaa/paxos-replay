@@ -1,0 +1,29 @@
+{
+  "method": "live",
+  "llm": false,
+  "live_llm": "not_run",
+  "dataset_version": "heldout-v1",
+  "baseline_version": "baseline-v1",
+  "prompt_version": "prompt-v1",
+  "harness_version": "harness-v1",
+  "candidate_budget": 1,
+  "retry": {
+    "baseline": 0,
+    "llm_live": 1,
+    "llm_fixture": 0
+  },
+  "total": 0,
+  "credited": 0,
+  "counts": {
+    "credit": 0,
+    "miss": 0,
+    "no_candidate": 0,
+    "invalid": 0,
+    "stall": 0,
+    "wrong_failure": 0,
+    "execution_error": 0,
+    "dataset_error": 0
+  },
+  "cases": [],
+  "note": "No model was called. No score is reported."
+}

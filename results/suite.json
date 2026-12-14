@@ -1,0 +1,3579 @@
+{
+  "command": "bin/replay suite --manifest testdata/manifest.json --repeat 10 --json results/suite.json",
+  "tool_versions": {
+    "go": "go1.22.2",
+    "go_cmd": "go version go1.22.2 linux/amd64",
+    "python": "Python 3.12.3",
+    "replay": "0.1.0"
+  },
+  "repeat": 10,
+  "pairs_total": 120,
+  "pairs_behavioral_and_repeatable": 120,
+  "repeatability_rule": "A pair counts only when that repeat passes the behavioral check and every repeat of the case produced the same reference digest and the same bug digest. A divergent digest zeroes the case.",
+  "cases": [
+    {
+      "id": "forget-accepted-quorum",
+      "family": "paxos_safety",
+      "mechanism": "forget_accepted",
+      "bug_variant": "forget_accepted",
+      "assertion_id": "slot1",
+      "expected_reason": "chosen-mismatch",
+      "trigger": "A majority accepted put k=a and the learn messages were dropped. A higher ballot then ran for put k=b.",
+      "bug": "Promises omit the previously accepted value, so the new proposer chooses a different command for the same slot.",
+      "reference_digest": "6359baa4699591d3e9f5714ae3725370e4bf5fd53137b9a8c2cd356553340ca3",
+      "bug_digest": "02be894666e34987cee42164e14bc59852ba0e36bc02381a87d779318d673a36",
+      "digests_stable": true,
+      "behavioral_passes": 10,
+      "pairs_counted": 10,
+      "repeats": [
+        {
+          "repeat": 1,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "6359baa4699591d3e9f5714ae3725370e4bf5fd53137b9a8c2cd356553340ca3"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "02be894666e34987cee42164e14bc59852ba0e36bc02381a87d779318d673a36",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 2,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "6359baa4699591d3e9f5714ae3725370e4bf5fd53137b9a8c2cd356553340ca3"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "02be894666e34987cee42164e14bc59852ba0e36bc02381a87d779318d673a36",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 3,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "6359baa4699591d3e9f5714ae3725370e4bf5fd53137b9a8c2cd356553340ca3"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "02be894666e34987cee42164e14bc59852ba0e36bc02381a87d779318d673a36",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 4,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "6359baa4699591d3e9f5714ae3725370e4bf5fd53137b9a8c2cd356553340ca3"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "02be894666e34987cee42164e14bc59852ba0e36bc02381a87d779318d673a36",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 5,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "6359baa4699591d3e9f5714ae3725370e4bf5fd53137b9a8c2cd356553340ca3"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "02be894666e34987cee42164e14bc59852ba0e36bc02381a87d779318d673a36",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 6,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "6359baa4699591d3e9f5714ae3725370e4bf5fd53137b9a8c2cd356553340ca3"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "02be894666e34987cee42164e14bc59852ba0e36bc02381a87d779318d673a36",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 7,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "6359baa4699591d3e9f5714ae3725370e4bf5fd53137b9a8c2cd356553340ca3"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "02be894666e34987cee42164e14bc59852ba0e36bc02381a87d779318d673a36",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 8,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "6359baa4699591d3e9f5714ae3725370e4bf5fd53137b9a8c2cd356553340ca3"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "02be894666e34987cee42164e14bc59852ba0e36bc02381a87d779318d673a36",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 9,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "6359baa4699591d3e9f5714ae3725370e4bf5fd53137b9a8c2cd356553340ca3"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "02be894666e34987cee42164e14bc59852ba0e36bc02381a87d779318d673a36",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 10,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "6359baa4699591d3e9f5714ae3725370e4bf5fd53137b9a8c2cd356553340ca3"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "02be894666e34987cee42164e14bc59852ba0e36bc02381a87d779318d673a36",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        }
+      ]
+    },
+    {
+      "id": "forget-accepted-single",
+      "family": "paxos_safety",
+      "mechanism": "forget_accepted",
+      "bug_variant": "forget_accepted",
+      "assertion_id": "slot1",
+      "expected_reason": "chosen-mismatch",
+      "trigger": "Only r1 has accepted put k=a. A higher ballot from r3 must adopt that value.",
+      "bug": "The promise hides the accepted value, and the new proposer overwrites it.",
+      "reference_digest": "feca1a0f9c93f7985781f82ba3a33058e7fd5217c5e300826146f869ed11c3b6",
+      "bug_digest": "e3ad783d1d629d5dd0daaf3bbd54d526c7d1b1d67babd9cf289d5bc739c21c79",
+      "digests_stable": true,
+      "behavioral_passes": 10,
+      "pairs_counted": 10,
+      "repeats": [
+        {
+          "repeat": 1,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "feca1a0f9c93f7985781f82ba3a33058e7fd5217c5e300826146f869ed11c3b6"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "e3ad783d1d629d5dd0daaf3bbd54d526c7d1b1d67babd9cf289d5bc739c21c79",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=b c2/q2], want put k=a c1/q1"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 2,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "feca1a0f9c93f7985781f82ba3a33058e7fd5217c5e300826146f869ed11c3b6"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "e3ad783d1d629d5dd0daaf3bbd54d526c7d1b1d67babd9cf289d5bc739c21c79",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=b c2/q2], want put k=a c1/q1"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 3,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "feca1a0f9c93f7985781f82ba3a33058e7fd5217c5e300826146f869ed11c3b6"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "e3ad783d1d629d5dd0daaf3bbd54d526c7d1b1d67babd9cf289d5bc739c21c79",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=b c2/q2], want put k=a c1/q1"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 4,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "feca1a0f9c93f7985781f82ba3a33058e7fd5217c5e300826146f869ed11c3b6"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "e3ad783d1d629d5dd0daaf3bbd54d526c7d1b1d67babd9cf289d5bc739c21c79",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=b c2/q2], want put k=a c1/q1"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 5,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "feca1a0f9c93f7985781f82ba3a33058e7fd5217c5e300826146f869ed11c3b6"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "e3ad783d1d629d5dd0daaf3bbd54d526c7d1b1d67babd9cf289d5bc739c21c79",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=b c2/q2], want put k=a c1/q1"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 6,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "feca1a0f9c93f7985781f82ba3a33058e7fd5217c5e300826146f869ed11c3b6"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "e3ad783d1d629d5dd0daaf3bbd54d526c7d1b1d67babd9cf289d5bc739c21c79",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=b c2/q2], want put k=a c1/q1"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 7,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "feca1a0f9c93f7985781f82ba3a33058e7fd5217c5e300826146f869ed11c3b6"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "e3ad783d1d629d5dd0daaf3bbd54d526c7d1b1d67babd9cf289d5bc739c21c79",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=b c2/q2], want put k=a c1/q1"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 8,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "feca1a0f9c93f7985781f82ba3a33058e7fd5217c5e300826146f869ed11c3b6"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "e3ad783d1d629d5dd0daaf3bbd54d526c7d1b1d67babd9cf289d5bc739c21c79",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=b c2/q2], want put k=a c1/q1"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 9,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "feca1a0f9c93f7985781f82ba3a33058e7fd5217c5e300826146f869ed11c3b6"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "e3ad783d1d629d5dd0daaf3bbd54d526c7d1b1d67babd9cf289d5bc739c21c79",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=b c2/q2], want put k=a c1/q1"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 10,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "feca1a0f9c93f7985781f82ba3a33058e7fd5217c5e300826146f869ed11c3b6"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "e3ad783d1d629d5dd0daaf3bbd54d526c7d1b1d67babd9cf289d5bc739c21c79",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=b c2/q2], want put k=a c1/q1"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        }
+      ]
+    },
+    {
+      "id": "quorum-one-put",
+      "family": "paxos_safety",
+      "mechanism": "quorum_of_one",
+      "bug_variant": "quorum_of_one",
+      "assertion_id": "slot1",
+      "expected_reason": "chosen-mismatch",
+      "trigger": "put k=a is chosen by r1 and r3. r2 then collects its own promise before any promise that reports the accepted value.",
+      "bug": "A proposer treats one promise as a quorum and keeps its own value instead of the previously accepted one.",
+      "reference_digest": "e738bce8ed26c67899c1f1edf3712717cc8c53e002b94bfbb65ccf920e1c42ce",
+      "bug_digest": "d6c9d6db0e152bda1cdda3e373ba9f19155bd66368495e20faea05a368cf180b",
+      "digests_stable": true,
+      "behavioral_passes": 10,
+      "pairs_counted": 10,
+      "repeats": [
+        {
+          "repeat": 1,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e738bce8ed26c67899c1f1edf3712717cc8c53e002b94bfbb65ccf920e1c42ce"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "d6c9d6db0e152bda1cdda3e373ba9f19155bd66368495e20faea05a368cf180b",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 2,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e738bce8ed26c67899c1f1edf3712717cc8c53e002b94bfbb65ccf920e1c42ce"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "d6c9d6db0e152bda1cdda3e373ba9f19155bd66368495e20faea05a368cf180b",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 3,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e738bce8ed26c67899c1f1edf3712717cc8c53e002b94bfbb65ccf920e1c42ce"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "d6c9d6db0e152bda1cdda3e373ba9f19155bd66368495e20faea05a368cf180b",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 4,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e738bce8ed26c67899c1f1edf3712717cc8c53e002b94bfbb65ccf920e1c42ce"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "d6c9d6db0e152bda1cdda3e373ba9f19155bd66368495e20faea05a368cf180b",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 5,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e738bce8ed26c67899c1f1edf3712717cc8c53e002b94bfbb65ccf920e1c42ce"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "d6c9d6db0e152bda1cdda3e373ba9f19155bd66368495e20faea05a368cf180b",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 6,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e738bce8ed26c67899c1f1edf3712717cc8c53e002b94bfbb65ccf920e1c42ce"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "d6c9d6db0e152bda1cdda3e373ba9f19155bd66368495e20faea05a368cf180b",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 7,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e738bce8ed26c67899c1f1edf3712717cc8c53e002b94bfbb65ccf920e1c42ce"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "d6c9d6db0e152bda1cdda3e373ba9f19155bd66368495e20faea05a368cf180b",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 8,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e738bce8ed26c67899c1f1edf3712717cc8c53e002b94bfbb65ccf920e1c42ce"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "d6c9d6db0e152bda1cdda3e373ba9f19155bd66368495e20faea05a368cf180b",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 9,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e738bce8ed26c67899c1f1edf3712717cc8c53e002b94bfbb65ccf920e1c42ce"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "d6c9d6db0e152bda1cdda3e373ba9f19155bd66368495e20faea05a368cf180b",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 10,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e738bce8ed26c67899c1f1edf3712717cc8c53e002b94bfbb65ccf920e1c42ce"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "d6c9d6db0e152bda1cdda3e373ba9f19155bd66368495e20faea05a368cf180b",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        }
+      ]
+    },
+    {
+      "id": "retry-append-committed",
+      "family": "request_identity",
+      "mechanism": "reexecute_retry",
+      "bug_variant": "reexecute_retry",
+      "assertion_id": "kv-k",
+      "expected_reason": "kv-mismatch",
+      "trigger": "An append commits, the client retries the same request id and payload, and the schedule delivers another full round.",
+      "bug": "The leader appends again instead of returning the replicated result.",
+      "reference_digest": "40bc4937d56ded355af300cf7a9b3bcdeb8240e3f9124542ce0b5d2be0b49f39",
+      "bug_digest": "b4dcac115d76316e2259c7fcc47060811c27fb2cd3996e6322be3d9db5668e2b",
+      "digests_stable": true,
+      "behavioral_passes": 10,
+      "pairs_counted": 10,
+      "repeats": [
+        {
+          "repeat": 1,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "40bc4937d56ded355af300cf7a9b3bcdeb8240e3f9124542ce0b5d2be0b49f39"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b4dcac115d76316e2259c7fcc47060811c27fb2cd3996e6322be3d9db5668e2b",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 2,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "40bc4937d56ded355af300cf7a9b3bcdeb8240e3f9124542ce0b5d2be0b49f39"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b4dcac115d76316e2259c7fcc47060811c27fb2cd3996e6322be3d9db5668e2b",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 3,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "40bc4937d56ded355af300cf7a9b3bcdeb8240e3f9124542ce0b5d2be0b49f39"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b4dcac115d76316e2259c7fcc47060811c27fb2cd3996e6322be3d9db5668e2b",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 4,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "40bc4937d56ded355af300cf7a9b3bcdeb8240e3f9124542ce0b5d2be0b49f39"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b4dcac115d76316e2259c7fcc47060811c27fb2cd3996e6322be3d9db5668e2b",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 5,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "40bc4937d56ded355af300cf7a9b3bcdeb8240e3f9124542ce0b5d2be0b49f39"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b4dcac115d76316e2259c7fcc47060811c27fb2cd3996e6322be3d9db5668e2b",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 6,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "40bc4937d56ded355af300cf7a9b3bcdeb8240e3f9124542ce0b5d2be0b49f39"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b4dcac115d76316e2259c7fcc47060811c27fb2cd3996e6322be3d9db5668e2b",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 7,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "40bc4937d56ded355af300cf7a9b3bcdeb8240e3f9124542ce0b5d2be0b49f39"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b4dcac115d76316e2259c7fcc47060811c27fb2cd3996e6322be3d9db5668e2b",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 8,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "40bc4937d56ded355af300cf7a9b3bcdeb8240e3f9124542ce0b5d2be0b49f39"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b4dcac115d76316e2259c7fcc47060811c27fb2cd3996e6322be3d9db5668e2b",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 9,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "40bc4937d56ded355af300cf7a9b3bcdeb8240e3f9124542ce0b5d2be0b49f39"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b4dcac115d76316e2259c7fcc47060811c27fb2cd3996e6322be3d9db5668e2b",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 10,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "40bc4937d56ded355af300cf7a9b3bcdeb8240e3f9124542ce0b5d2be0b49f39"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b4dcac115d76316e2259c7fcc47060811c27fb2cd3996e6322be3d9db5668e2b",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        }
+      ]
+    },
+    {
+      "id": "retry-append-inflight",
+      "family": "request_identity",
+      "mechanism": "reexecute_inflight",
+      "bug_variant": "reexecute_inflight",
+      "assertion_id": "kv-k",
+      "expected_reason": "kv-mismatch",
+      "trigger": "The client retries an append before the first proposal has finished, and the schedule runs long enough to commit two slots.",
+      "bug": "The leader queues a second copy of an in-flight request.",
+      "reference_digest": "0d74aaa4526f2d77589c591dbb3a40e8a90efb3cd0770530e43af4de1ac3da98",
+      "bug_digest": "afdf7776bca2190690e98ecb818b820f5a61208e4847db285f56ddbf78f7df3e",
+      "digests_stable": true,
+      "behavioral_passes": 10,
+      "pairs_counted": 10,
+      "repeats": [
+        {
+          "repeat": 1,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "0d74aaa4526f2d77589c591dbb3a40e8a90efb3cd0770530e43af4de1ac3da98"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "afdf7776bca2190690e98ecb818b820f5a61208e4847db285f56ddbf78f7df3e",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 2,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "0d74aaa4526f2d77589c591dbb3a40e8a90efb3cd0770530e43af4de1ac3da98"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "afdf7776bca2190690e98ecb818b820f5a61208e4847db285f56ddbf78f7df3e",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 3,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "0d74aaa4526f2d77589c591dbb3a40e8a90efb3cd0770530e43af4de1ac3da98"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "afdf7776bca2190690e98ecb818b820f5a61208e4847db285f56ddbf78f7df3e",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 4,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "0d74aaa4526f2d77589c591dbb3a40e8a90efb3cd0770530e43af4de1ac3da98"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "afdf7776bca2190690e98ecb818b820f5a61208e4847db285f56ddbf78f7df3e",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 5,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "0d74aaa4526f2d77589c591dbb3a40e8a90efb3cd0770530e43af4de1ac3da98"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "afdf7776bca2190690e98ecb818b820f5a61208e4847db285f56ddbf78f7df3e",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 6,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "0d74aaa4526f2d77589c591dbb3a40e8a90efb3cd0770530e43af4de1ac3da98"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "afdf7776bca2190690e98ecb818b820f5a61208e4847db285f56ddbf78f7df3e",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 7,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "0d74aaa4526f2d77589c591dbb3a40e8a90efb3cd0770530e43af4de1ac3da98"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "afdf7776bca2190690e98ecb818b820f5a61208e4847db285f56ddbf78f7df3e",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 8,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "0d74aaa4526f2d77589c591dbb3a40e8a90efb3cd0770530e43af4de1ac3da98"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "afdf7776bca2190690e98ecb818b820f5a61208e4847db285f56ddbf78f7df3e",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 9,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "0d74aaa4526f2d77589c591dbb3a40e8a90efb3cd0770530e43af4de1ac3da98"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "afdf7776bca2190690e98ecb818b820f5a61208e4847db285f56ddbf78f7df3e",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 10,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "0d74aaa4526f2d77589c591dbb3a40e8a90efb3cd0770530e43af4de1ac3da98"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "afdf7776bca2190690e98ecb818b820f5a61208e4847db285f56ddbf78f7df3e",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        }
+      ]
+    },
+    {
+      "id": "mismatch-put",
+      "family": "request_identity",
+      "mechanism": "mismatch_executes",
+      "bug_variant": "mismatch_executes",
+      "assertion_id": "req",
+      "expected_reason": "status-mismatch",
+      "trigger": "A put commits, then the same client and request id is retried with a different value.",
+      "bug": "The cluster executes the new payload instead of rejecting it.",
+      "reference_digest": "8e04452375f8e80b07d6fc9e2447d49aa484980f38ad6028068b505588769024",
+      "bug_digest": "c7a071270d761001d4115256c1b5813bfd4d03e6af4d9154f56c772f085bddcb",
+      "digests_stable": true,
+      "behavioral_passes": 10,
+      "pairs_counted": 10,
+      "repeats": [
+        {
+          "repeat": 1,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "8e04452375f8e80b07d6fc9e2447d49aa484980f38ad6028068b505588769024"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "c7a071270d761001d4115256c1b5813bfd4d03e6af4d9154f56c772f085bddcb",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"b\", want \"a\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "status-mismatch: got \"ok\", want \"mismatch\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 2,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "8e04452375f8e80b07d6fc9e2447d49aa484980f38ad6028068b505588769024"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "c7a071270d761001d4115256c1b5813bfd4d03e6af4d9154f56c772f085bddcb",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"b\", want \"a\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "status-mismatch: got \"ok\", want \"mismatch\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 3,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "8e04452375f8e80b07d6fc9e2447d49aa484980f38ad6028068b505588769024"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "c7a071270d761001d4115256c1b5813bfd4d03e6af4d9154f56c772f085bddcb",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"b\", want \"a\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "status-mismatch: got \"ok\", want \"mismatch\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 4,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "8e04452375f8e80b07d6fc9e2447d49aa484980f38ad6028068b505588769024"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "c7a071270d761001d4115256c1b5813bfd4d03e6af4d9154f56c772f085bddcb",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"b\", want \"a\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "status-mismatch: got \"ok\", want \"mismatch\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 5,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "8e04452375f8e80b07d6fc9e2447d49aa484980f38ad6028068b505588769024"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "c7a071270d761001d4115256c1b5813bfd4d03e6af4d9154f56c772f085bddcb",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"b\", want \"a\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "status-mismatch: got \"ok\", want \"mismatch\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 6,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "8e04452375f8e80b07d6fc9e2447d49aa484980f38ad6028068b505588769024"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "c7a071270d761001d4115256c1b5813bfd4d03e6af4d9154f56c772f085bddcb",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"b\", want \"a\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "status-mismatch: got \"ok\", want \"mismatch\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 7,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "8e04452375f8e80b07d6fc9e2447d49aa484980f38ad6028068b505588769024"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "c7a071270d761001d4115256c1b5813bfd4d03e6af4d9154f56c772f085bddcb",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"b\", want \"a\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "status-mismatch: got \"ok\", want \"mismatch\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 8,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "8e04452375f8e80b07d6fc9e2447d49aa484980f38ad6028068b505588769024"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "c7a071270d761001d4115256c1b5813bfd4d03e6af4d9154f56c772f085bddcb",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"b\", want \"a\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "status-mismatch: got \"ok\", want \"mismatch\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 9,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "8e04452375f8e80b07d6fc9e2447d49aa484980f38ad6028068b505588769024"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "c7a071270d761001d4115256c1b5813bfd4d03e6af4d9154f56c772f085bddcb",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"b\", want \"a\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "status-mismatch: got \"ok\", want \"mismatch\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 10,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "8e04452375f8e80b07d6fc9e2447d49aa484980f38ad6028068b505588769024"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "c7a071270d761001d4115256c1b5813bfd4d03e6af4d9154f56c772f085bddcb",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"b\", want \"a\""
+              },
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "status-mismatch: got \"ok\", want \"mismatch\""
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r1 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        }
+      ]
+    },
+    {
+      "id": "reorder-append",
+      "family": "log_and_read",
+      "mechanism": "apply_out_of_order",
+      "bug_variant": "apply_out_of_order",
+      "assertion_id": "kv-k",
+      "expected_reason": "kv-mismatch",
+      "trigger": "Slot 2 is learned before slot 1. The operations are appends, so apply order is visible.",
+      "bug": "A replica applies a chosen slot before the prefix is complete.",
+      "reference_digest": "142cb781389ebd970712225213c1e4a379e27e87987d199f7002fd3cc1baee87",
+      "bug_digest": "121154ff8fb5be73fce095e7bad61d2bc20c0678a9619fab1a4709c91cdc0746",
+      "digests_stable": true,
+      "behavioral_passes": 10,
+      "pairs_counted": 10,
+      "repeats": [
+        {
+          "repeat": 1,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "142cb781389ebd970712225213c1e4a379e27e87987d199f7002fd3cc1baee87"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "121154ff8fb5be73fce095e7bad61d2bc20c0678a9619fab1a4709c91cdc0746",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"ba\", want \"ab\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r1: got [append k=b c2/q2, append k=a c1/q1], want []"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 2,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "142cb781389ebd970712225213c1e4a379e27e87987d199f7002fd3cc1baee87"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "121154ff8fb5be73fce095e7bad61d2bc20c0678a9619fab1a4709c91cdc0746",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"ba\", want \"ab\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r1: got [append k=b c2/q2, append k=a c1/q1], want []"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 3,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "142cb781389ebd970712225213c1e4a379e27e87987d199f7002fd3cc1baee87"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "121154ff8fb5be73fce095e7bad61d2bc20c0678a9619fab1a4709c91cdc0746",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"ba\", want \"ab\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r1: got [append k=b c2/q2, append k=a c1/q1], want []"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 4,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "142cb781389ebd970712225213c1e4a379e27e87987d199f7002fd3cc1baee87"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "121154ff8fb5be73fce095e7bad61d2bc20c0678a9619fab1a4709c91cdc0746",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"ba\", want \"ab\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r1: got [append k=b c2/q2, append k=a c1/q1], want []"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 5,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "142cb781389ebd970712225213c1e4a379e27e87987d199f7002fd3cc1baee87"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "121154ff8fb5be73fce095e7bad61d2bc20c0678a9619fab1a4709c91cdc0746",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"ba\", want \"ab\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r1: got [append k=b c2/q2, append k=a c1/q1], want []"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 6,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "142cb781389ebd970712225213c1e4a379e27e87987d199f7002fd3cc1baee87"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "121154ff8fb5be73fce095e7bad61d2bc20c0678a9619fab1a4709c91cdc0746",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"ba\", want \"ab\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r1: got [append k=b c2/q2, append k=a c1/q1], want []"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 7,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "142cb781389ebd970712225213c1e4a379e27e87987d199f7002fd3cc1baee87"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "121154ff8fb5be73fce095e7bad61d2bc20c0678a9619fab1a4709c91cdc0746",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"ba\", want \"ab\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r1: got [append k=b c2/q2, append k=a c1/q1], want []"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 8,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "142cb781389ebd970712225213c1e4a379e27e87987d199f7002fd3cc1baee87"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "121154ff8fb5be73fce095e7bad61d2bc20c0678a9619fab1a4709c91cdc0746",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"ba\", want \"ab\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r1: got [append k=b c2/q2, append k=a c1/q1], want []"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 9,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "142cb781389ebd970712225213c1e4a379e27e87987d199f7002fd3cc1baee87"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "121154ff8fb5be73fce095e7bad61d2bc20c0678a9619fab1a4709c91cdc0746",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"ba\", want \"ab\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r1: got [append k=b c2/q2, append k=a c1/q1], want []"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 10,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "142cb781389ebd970712225213c1e4a379e27e87987d199f7002fd3cc1baee87"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "121154ff8fb5be73fce095e7bad61d2bc20c0678a9619fab1a4709c91cdc0746",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"ba\", want \"ab\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r1: got [append k=b c2/q2, append k=a c1/q1], want []"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        }
+      ]
+    },
+    {
+      "id": "restart-drops-accept",
+      "family": "paxos_safety",
+      "mechanism": "volatile_accepts",
+      "bug_variant": "volatile_accepts",
+      "assertion_id": "slot1",
+      "expected_reason": "chosen-mismatch",
+      "trigger": "r1 and r2 accept put k=a and r1 observes the quorum. Learns are dropped, r2 restarts, and r3 proposes put k=b to r2 and r3.",
+      "bug": "Restart drops the accepted proposal, so the new majority does not see it.",
+      "reference_digest": "e960c057d38c9f21efe0ed6573442a2d3e0d39376568d615c62cd0a996537159",
+      "bug_digest": "164614fa69554d8452b8928dcb3203687d9eaee0acbafde64c962a2da27d6de2",
+      "digests_stable": true,
+      "behavioral_passes": 10,
+      "pairs_counted": 10,
+      "repeats": [
+        {
+          "repeat": 1,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e960c057d38c9f21efe0ed6573442a2d3e0d39376568d615c62cd0a996537159"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "164614fa69554d8452b8928dcb3203687d9eaee0acbafde64c962a2da27d6de2",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 2,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e960c057d38c9f21efe0ed6573442a2d3e0d39376568d615c62cd0a996537159"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "164614fa69554d8452b8928dcb3203687d9eaee0acbafde64c962a2da27d6de2",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 3,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e960c057d38c9f21efe0ed6573442a2d3e0d39376568d615c62cd0a996537159"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "164614fa69554d8452b8928dcb3203687d9eaee0acbafde64c962a2da27d6de2",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 4,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e960c057d38c9f21efe0ed6573442a2d3e0d39376568d615c62cd0a996537159"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "164614fa69554d8452b8928dcb3203687d9eaee0acbafde64c962a2da27d6de2",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 5,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e960c057d38c9f21efe0ed6573442a2d3e0d39376568d615c62cd0a996537159"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "164614fa69554d8452b8928dcb3203687d9eaee0acbafde64c962a2da27d6de2",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 6,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e960c057d38c9f21efe0ed6573442a2d3e0d39376568d615c62cd0a996537159"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "164614fa69554d8452b8928dcb3203687d9eaee0acbafde64c962a2da27d6de2",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 7,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e960c057d38c9f21efe0ed6573442a2d3e0d39376568d615c62cd0a996537159"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "164614fa69554d8452b8928dcb3203687d9eaee0acbafde64c962a2da27d6de2",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 8,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e960c057d38c9f21efe0ed6573442a2d3e0d39376568d615c62cd0a996537159"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "164614fa69554d8452b8928dcb3203687d9eaee0acbafde64c962a2da27d6de2",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 9,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e960c057d38c9f21efe0ed6573442a2d3e0d39376568d615c62cd0a996537159"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "164614fa69554d8452b8928dcb3203687d9eaee0acbafde64c962a2da27d6de2",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 10,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "e960c057d38c9f21efe0ed6573442a2d3e0d39376568d615c62cd0a996537159"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "164614fa69554d8452b8928dcb3203687d9eaee0acbafde64c962a2da27d6de2",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=a c1/q1"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        }
+      ]
+    },
+    {
+      "id": "stale-local-get",
+      "family": "log_and_read",
+      "mechanism": "stale_read",
+      "bug_variant": "stale_read",
+      "assertion_id": "req",
+      "expected_reason": "result-mismatch",
+      "trigger": "A put is learned by r1 and r2 only. A get is then submitted to r3, which has not applied it.",
+      "bug": "Get returns the replica's local map instead of taking a slot in the log.",
+      "reference_digest": "dcfc23827962f5a3d03bde8ee613cfd4a6839c00e2d8e6294f4cfd91ed70ad47",
+      "bug_digest": "a95f5e3fb88f12a86a7af852335d6dca382de00fe674693bb600037e478c9144",
+      "digests_stable": true,
+      "behavioral_passes": 10,
+      "pairs_counted": 10,
+      "repeats": [
+        {
+          "repeat": 1,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "dcfc23827962f5a3d03bde8ee613cfd4a6839c00e2d8e6294f4cfd91ed70ad47"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "a95f5e3fb88f12a86a7af852335d6dca382de00fe674693bb600037e478c9144",
+            "failed_assertions": [
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"\", want \"fresh\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 2,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "dcfc23827962f5a3d03bde8ee613cfd4a6839c00e2d8e6294f4cfd91ed70ad47"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "a95f5e3fb88f12a86a7af852335d6dca382de00fe674693bb600037e478c9144",
+            "failed_assertions": [
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"\", want \"fresh\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 3,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "dcfc23827962f5a3d03bde8ee613cfd4a6839c00e2d8e6294f4cfd91ed70ad47"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "a95f5e3fb88f12a86a7af852335d6dca382de00fe674693bb600037e478c9144",
+            "failed_assertions": [
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"\", want \"fresh\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 4,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "dcfc23827962f5a3d03bde8ee613cfd4a6839c00e2d8e6294f4cfd91ed70ad47"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "a95f5e3fb88f12a86a7af852335d6dca382de00fe674693bb600037e478c9144",
+            "failed_assertions": [
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"\", want \"fresh\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 5,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "dcfc23827962f5a3d03bde8ee613cfd4a6839c00e2d8e6294f4cfd91ed70ad47"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "a95f5e3fb88f12a86a7af852335d6dca382de00fe674693bb600037e478c9144",
+            "failed_assertions": [
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"\", want \"fresh\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 6,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "dcfc23827962f5a3d03bde8ee613cfd4a6839c00e2d8e6294f4cfd91ed70ad47"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "a95f5e3fb88f12a86a7af852335d6dca382de00fe674693bb600037e478c9144",
+            "failed_assertions": [
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"\", want \"fresh\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 7,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "dcfc23827962f5a3d03bde8ee613cfd4a6839c00e2d8e6294f4cfd91ed70ad47"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "a95f5e3fb88f12a86a7af852335d6dca382de00fe674693bb600037e478c9144",
+            "failed_assertions": [
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"\", want \"fresh\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 8,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "dcfc23827962f5a3d03bde8ee613cfd4a6839c00e2d8e6294f4cfd91ed70ad47"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "a95f5e3fb88f12a86a7af852335d6dca382de00fe674693bb600037e478c9144",
+            "failed_assertions": [
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"\", want \"fresh\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 9,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "dcfc23827962f5a3d03bde8ee613cfd4a6839c00e2d8e6294f4cfd91ed70ad47"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "a95f5e3fb88f12a86a7af852335d6dca382de00fe674693bb600037e478c9144",
+            "failed_assertions": [
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"\", want \"fresh\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 10,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "dcfc23827962f5a3d03bde8ee613cfd4a6839c00e2d8e6294f4cfd91ed70ad47"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "a95f5e3fb88f12a86a7af852335d6dca382de00fe674693bb600037e478c9144",
+            "failed_assertions": [
+              {
+                "id": "req",
+                "pass": false,
+                "reason": "result-mismatch: got \"\", want \"fresh\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        }
+      ]
+    },
+    {
+      "id": "dup-learn-append",
+      "family": "request_identity",
+      "mechanism": "double_apply",
+      "bug_variant": "double_apply",
+      "assertion_id": "kv-k",
+      "expected_reason": "kv-mismatch",
+      "trigger": "An append commits, then a learn that was already delivered to r2 is duplicated and delivered again.",
+      "bug": "Applying a learn is not idempotent, so the append runs twice on r2.",
+      "reference_digest": "86068d325029de084eca0eb87dfe382994da0871923a751373229415e853dc44",
+      "bug_digest": "b3fb6dff2c8b643ecd67d227ea1e8474a9dc560257f3a8c51aca1b95bba01bd2",
+      "digests_stable": true,
+      "behavioral_passes": 10,
+      "pairs_counted": 10,
+      "repeats": [
+        {
+          "repeat": 1,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "86068d325029de084eca0eb87dfe382994da0871923a751373229415e853dc44"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b3fb6dff2c8b643ecd67d227ea1e8474a9dc560257f3a8c51aca1b95bba01bd2",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r2: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r2: got [append k=-x c1/q1, append k=-x c1/q1], want [append k=-x c1/q1]"
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r2 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 2,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "86068d325029de084eca0eb87dfe382994da0871923a751373229415e853dc44"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b3fb6dff2c8b643ecd67d227ea1e8474a9dc560257f3a8c51aca1b95bba01bd2",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r2: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r2: got [append k=-x c1/q1, append k=-x c1/q1], want [append k=-x c1/q1]"
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r2 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 3,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "86068d325029de084eca0eb87dfe382994da0871923a751373229415e853dc44"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b3fb6dff2c8b643ecd67d227ea1e8474a9dc560257f3a8c51aca1b95bba01bd2",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r2: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r2: got [append k=-x c1/q1, append k=-x c1/q1], want [append k=-x c1/q1]"
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r2 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 4,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "86068d325029de084eca0eb87dfe382994da0871923a751373229415e853dc44"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b3fb6dff2c8b643ecd67d227ea1e8474a9dc560257f3a8c51aca1b95bba01bd2",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r2: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r2: got [append k=-x c1/q1, append k=-x c1/q1], want [append k=-x c1/q1]"
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r2 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 5,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "86068d325029de084eca0eb87dfe382994da0871923a751373229415e853dc44"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b3fb6dff2c8b643ecd67d227ea1e8474a9dc560257f3a8c51aca1b95bba01bd2",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r2: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r2: got [append k=-x c1/q1, append k=-x c1/q1], want [append k=-x c1/q1]"
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r2 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 6,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "86068d325029de084eca0eb87dfe382994da0871923a751373229415e853dc44"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b3fb6dff2c8b643ecd67d227ea1e8474a9dc560257f3a8c51aca1b95bba01bd2",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r2: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r2: got [append k=-x c1/q1, append k=-x c1/q1], want [append k=-x c1/q1]"
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r2 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 7,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "86068d325029de084eca0eb87dfe382994da0871923a751373229415e853dc44"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b3fb6dff2c8b643ecd67d227ea1e8474a9dc560257f3a8c51aca1b95bba01bd2",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r2: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r2: got [append k=-x c1/q1, append k=-x c1/q1], want [append k=-x c1/q1]"
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r2 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 8,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "86068d325029de084eca0eb87dfe382994da0871923a751373229415e853dc44"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b3fb6dff2c8b643ecd67d227ea1e8474a9dc560257f3a8c51aca1b95bba01bd2",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r2: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r2: got [append k=-x c1/q1, append k=-x c1/q1], want [append k=-x c1/q1]"
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r2 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 9,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "86068d325029de084eca0eb87dfe382994da0871923a751373229415e853dc44"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b3fb6dff2c8b643ecd67d227ea1e8474a9dc560257f3a8c51aca1b95bba01bd2",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r2: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r2: got [append k=-x c1/q1, append k=-x c1/q1], want [append k=-x c1/q1]"
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r2 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 10,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "86068d325029de084eca0eb87dfe382994da0871923a751373229415e853dc44"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b3fb6dff2c8b643ecd67d227ea1e8474a9dc560257f3a8c51aca1b95bba01bd2",
+            "failed_assertions": [
+              {
+                "id": "kv-k",
+                "pass": false,
+                "reason": "kv-mismatch on r2: got \"-x-x\", want \"-x\""
+              },
+              {
+                "id": "inv-prefix",
+                "pass": false,
+                "reason": "prefix-mismatch on r2: got [append k=-x c1/q1, append k=-x c1/q1], want [append k=-x c1/q1]"
+              },
+              {
+                "id": "inv-execute-once",
+                "pass": false,
+                "reason": "execute-count on r2 for c1/q1: got 2"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        }
+      ]
+    },
+    {
+      "id": "delayed-lower-accept",
+      "family": "paxos_safety",
+      "mechanism": "accept_lower_ballot",
+      "bug_variant": "accept_lower_ballot",
+      "assertion_id": "slot1",
+      "expected_reason": "chosen-mismatch",
+      "trigger": "Ballot 2 chooses put k=b. Stale ballot-1 promises and accepts are delivered afterward.",
+      "bug": "An acceptor accepts a ballot below the one it has already promised, so the stale value is also chosen.",
+      "reference_digest": "b513950339f23f1e197abe160a007153e7cad976d7926cd4a5549eaf51089c17",
+      "bug_digest": "b074ee02aa751c13647c32869f294d3a7830e856f19ac10f4e00526ac38c4497",
+      "digests_stable": true,
+      "behavioral_passes": 10,
+      "pairs_counted": 10,
+      "repeats": [
+        {
+          "repeat": 1,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "b513950339f23f1e197abe160a007153e7cad976d7926cd4a5549eaf51089c17"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b074ee02aa751c13647c32869f294d3a7830e856f19ac10f4e00526ac38c4497",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=b c2/q2"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 2,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "b513950339f23f1e197abe160a007153e7cad976d7926cd4a5549eaf51089c17"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b074ee02aa751c13647c32869f294d3a7830e856f19ac10f4e00526ac38c4497",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=b c2/q2"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 3,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "b513950339f23f1e197abe160a007153e7cad976d7926cd4a5549eaf51089c17"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b074ee02aa751c13647c32869f294d3a7830e856f19ac10f4e00526ac38c4497",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=b c2/q2"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 4,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "b513950339f23f1e197abe160a007153e7cad976d7926cd4a5549eaf51089c17"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b074ee02aa751c13647c32869f294d3a7830e856f19ac10f4e00526ac38c4497",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=b c2/q2"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 5,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "b513950339f23f1e197abe160a007153e7cad976d7926cd4a5549eaf51089c17"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b074ee02aa751c13647c32869f294d3a7830e856f19ac10f4e00526ac38c4497",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=b c2/q2"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 6,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "b513950339f23f1e197abe160a007153e7cad976d7926cd4a5549eaf51089c17"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b074ee02aa751c13647c32869f294d3a7830e856f19ac10f4e00526ac38c4497",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=b c2/q2"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 7,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "b513950339f23f1e197abe160a007153e7cad976d7926cd4a5549eaf51089c17"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b074ee02aa751c13647c32869f294d3a7830e856f19ac10f4e00526ac38c4497",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=b c2/q2"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 8,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "b513950339f23f1e197abe160a007153e7cad976d7926cd4a5549eaf51089c17"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b074ee02aa751c13647c32869f294d3a7830e856f19ac10f4e00526ac38c4497",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=b c2/q2"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 9,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "b513950339f23f1e197abe160a007153e7cad976d7926cd4a5549eaf51089c17"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b074ee02aa751c13647c32869f294d3a7830e856f19ac10f4e00526ac38c4497",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=b c2/q2"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 10,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "b513950339f23f1e197abe160a007153e7cad976d7926cd4a5549eaf51089c17"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "b074ee02aa751c13647c32869f294d3a7830e856f19ac10f4e00526ac38c4497",
+            "failed_assertions": [
+              {
+                "id": "slot1",
+                "pass": false,
+                "reason": "chosen-mismatch: have [put k=a c1/q1, put k=b c2/q2], want put k=b c2/q2"
+              },
+              {
+                "id": "inv-single-chosen",
+                "pass": false,
+                "reason": "chosen-mismatch slot 1: [put k=a c1/q1, put k=b c2/q2]"
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        }
+      ]
+    },
+    {
+      "id": "client-id-ignored",
+      "family": "request_identity",
+      "mechanism": "dedup_ignores_client",
+      "bug_variant": "dedup_ignores_client",
+      "assertion_id": "kv-k2",
+      "expected_reason": "kv-mismatch",
+      "trigger": "c1 commits a put under request id same. c2 then submits a different put with the same request id.",
+      "bug": "Dedup uses the request id alone, so the second client is treated as a mismatched retry and is not executed.",
+      "reference_digest": "df2bde51fd57fe15a81b3679f997972eb167d5bbe8bf8b8649a53c49a82ebadd",
+      "bug_digest": "47f7698442dc7d7a1c573c70873cda7b290ab00d0540d645416cdfc1cf7c1b0d",
+      "digests_stable": true,
+      "behavioral_passes": 10,
+      "pairs_counted": 10,
+      "repeats": [
+        {
+          "repeat": 1,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "df2bde51fd57fe15a81b3679f997972eb167d5bbe8bf8b8649a53c49a82ebadd"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "47f7698442dc7d7a1c573c70873cda7b290ab00d0540d645416cdfc1cf7c1b0d",
+            "failed_assertions": [
+              {
+                "id": "kv-k2",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"\", want \"b\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 2,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "df2bde51fd57fe15a81b3679f997972eb167d5bbe8bf8b8649a53c49a82ebadd"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "47f7698442dc7d7a1c573c70873cda7b290ab00d0540d645416cdfc1cf7c1b0d",
+            "failed_assertions": [
+              {
+                "id": "kv-k2",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"\", want \"b\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 3,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "df2bde51fd57fe15a81b3679f997972eb167d5bbe8bf8b8649a53c49a82ebadd"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "47f7698442dc7d7a1c573c70873cda7b290ab00d0540d645416cdfc1cf7c1b0d",
+            "failed_assertions": [
+              {
+                "id": "kv-k2",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"\", want \"b\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 4,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "df2bde51fd57fe15a81b3679f997972eb167d5bbe8bf8b8649a53c49a82ebadd"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "47f7698442dc7d7a1c573c70873cda7b290ab00d0540d645416cdfc1cf7c1b0d",
+            "failed_assertions": [
+              {
+                "id": "kv-k2",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"\", want \"b\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 5,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "df2bde51fd57fe15a81b3679f997972eb167d5bbe8bf8b8649a53c49a82ebadd"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "47f7698442dc7d7a1c573c70873cda7b290ab00d0540d645416cdfc1cf7c1b0d",
+            "failed_assertions": [
+              {
+                "id": "kv-k2",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"\", want \"b\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 6,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "df2bde51fd57fe15a81b3679f997972eb167d5bbe8bf8b8649a53c49a82ebadd"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "47f7698442dc7d7a1c573c70873cda7b290ab00d0540d645416cdfc1cf7c1b0d",
+            "failed_assertions": [
+              {
+                "id": "kv-k2",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"\", want \"b\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 7,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "df2bde51fd57fe15a81b3679f997972eb167d5bbe8bf8b8649a53c49a82ebadd"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "47f7698442dc7d7a1c573c70873cda7b290ab00d0540d645416cdfc1cf7c1b0d",
+            "failed_assertions": [
+              {
+                "id": "kv-k2",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"\", want \"b\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 8,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "df2bde51fd57fe15a81b3679f997972eb167d5bbe8bf8b8649a53c49a82ebadd"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "47f7698442dc7d7a1c573c70873cda7b290ab00d0540d645416cdfc1cf7c1b0d",
+            "failed_assertions": [
+              {
+                "id": "kv-k2",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"\", want \"b\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 9,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "df2bde51fd57fe15a81b3679f997972eb167d5bbe8bf8b8649a53c49a82ebadd"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "47f7698442dc7d7a1c573c70873cda7b290ab00d0540d645416cdfc1cf7c1b0d",
+            "failed_assertions": [
+              {
+                "id": "kv-k2",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"\", want \"b\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        },
+        {
+          "repeat": 10,
+          "reference": {
+            "exit_code": 0,
+            "status": "pass",
+            "digest": "df2bde51fd57fe15a81b3679f997972eb167d5bbe8bf8b8649a53c49a82ebadd"
+          },
+          "bug": {
+            "exit_code": 1,
+            "status": "assertion_failed",
+            "digest": "47f7698442dc7d7a1c573c70873cda7b290ab00d0540d645416cdfc1cf7c1b0d",
+            "failed_assertions": [
+              {
+                "id": "kv-k2",
+                "pass": false,
+                "reason": "kv-mismatch on r1: got \"\", want \"b\""
+              }
+            ]
+          },
+          "behavioral": true,
+          "repeatable": true,
+          "counted": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "method": "fixture",
+  "llm": false,
+  "live_llm": "not_run",
+  "dataset_version": "heldout-v1",
+  "baseline_version": "baseline-v1",
+  "prompt_version": "prompt-v1",
+  "harness_version": "harness-v1",
+  "candidate_budget": 1,
+  "retry": {
+    "baseline": 0,
+    "llm_live": 1,
+    "llm_fixture": 0
+  },
+  "total": 3,
+  "credited": 3,
+  "counts": {
+    "credit": 3,
+    "miss": 0,
+    "no_candidate": 0,
+    "invalid": 0,
+    "stall": 0,
+    "wrong_failure": 0,
+    "execution_error": 0,
+    "dataset_error": 0
+  },
+  "cases": [
+    {
+      "id": "h04",
+      "outcome": "credit",
+      "detail": "",
+      "mechanism": "reexecute_retry",
+      "family": "request_identity",
+      "reference_digest": "9c9013d639192528b50b374caaab66138b04951db984fedc64125aee94f512c3",
+      "bug_digest": "830eb8dd485bddbad35aba9be1a69af03897994a58dc9383f87a0a91b86e6a9a"
+    },
+    {
+      "id": "h10",
+      "outcome": "credit",
+      "detail": "",
+      "mechanism": "double_apply",
+      "family": "request_identity",
+      "reference_digest": "9c1dbaa33534e0a21588a53d7e330c73f45315f5a8d48fa4e137d9611ec8bcd1",
+      "bug_digest": "c6e429c9c175339794a763725ab4e1c4852235ff6b128cb1908c4a353cfacb33"
+    },
+    {
+      "id": "h12",
+      "outcome": "credit",
+      "detail": "",
+      "mechanism": "dedup_ignores_client",
+      "family": "request_identity",
+      "reference_digest": "5645208dd8397675aab862be020d7cf9fc6be2479fe9caba2e19c60002cf0d49",
+      "bug_digest": "15c309e479ebd879b8214eeb79254ab430a38fc1bc237c9b7be9df138ee496b4"
+    }
+  ],
+  "note": "Fixture candidates exercise the scorer. They are not model output."
+}
