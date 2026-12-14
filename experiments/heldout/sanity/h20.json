@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "id": "h20",
+  "bounds": {
+    "max_steps": 500,
+    "max_messages_per_step": 64
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "submit",
+      "client_id": "ca",
+      "request_id": "ra",
+      "leader": "r1",
+      "op": {
+        "type": "append",
+        "key": "text",
+        "value": "P"
+      }
+    },
+    {
+      "seq": 2,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 3,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 4,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 5,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 6,
+      "type": "submit",
+      "client_id": "cb",
+      "request_id": "rb",
+      "leader": "r1",
+      "op": {
+        "type": "append",
+        "key": "text",
+        "value": "Q"
+      }
+    },
+    {
+      "seq": 7,
+      "type": "deliver_all",
+      "select": {
+        "type": "prepare",
+        "slot": 2
+      }
+    },
+    {
+      "seq": 8,
+      "type": "deliver_all",
+      "select": {
+        "type": "promise",
+        "slot": 2
+      }
+    },
+    {
+      "seq": 9,
+      "type": "deliver_all",
+      "select": {
+        "type": "accept",
+        "slot": 2
+      }
+    },
+    {
+      "seq": 10,
+      "type": "deliver_all",
+      "select": {
+        "type": "accepted",
+        "slot": 2
+      }
+    },
+    {
+      "seq": 11,
+      "type": "deliver_all",
+      "select": {
+        "type": "learn",
+        "slot": 2
+      }
+    },
+    {
+      "seq": 12,
+      "type": "deliver_all",
+      "select": {
+        "type": "learn",
+        "slot": 1
+      }
+    }
+  ],
+  "expect": {
+    "assertions": [
+      {
+        "id": "kv-k",
+        "type": "kv_equal",
+        "key": "text",
+        "value": "PQ"
+      }
+    ]
+  }
+}

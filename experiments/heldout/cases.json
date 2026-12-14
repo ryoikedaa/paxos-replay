@@ -1,0 +1,265 @@
+{
+  "version": "heldout-v1",
+  "cases": [
+    {
+      "id": "h01",
+      "family": "paxos_safety",
+      "mechanism": "forget_accepted",
+      "bug_variant": "forget_accepted",
+      "related_dev_cases": [
+        "forget-accepted-quorum"
+      ],
+      "assertion_id": "slot1",
+      "expected_reason": "chosen-mismatch",
+      "sanity_trace": "sanity/h01.json",
+      "report": "A higher ballot ignored a previously accepted value. The promise omitted it. key \"acct\" original value \"red\" new value \"blue\". client \"ca\" request \"ra\" then client \"cb\" request \"rb\"."
+    },
+    {
+      "id": "h02",
+      "family": "paxos_safety",
+      "mechanism": "forget_accepted",
+      "bug_variant": "forget_accepted",
+      "related_dev_cases": [
+        "forget-accepted-single"
+      ],
+      "assertion_id": "slot1",
+      "expected_reason": "chosen-mismatch",
+      "sanity_trace": "sanity/h02.json",
+      "report": "Only one replica had accepted the value, and the promise omitted the previously accepted value. key \"seat\" original value \"oak\" new value \"elm\". client \"ca\" request \"ra\" then client \"cb\" request \"rb\"."
+    },
+    {
+      "id": "h03",
+      "family": "paxos_safety",
+      "mechanism": "quorum_of_one",
+      "bug_variant": "quorum_of_one",
+      "related_dev_cases": [
+        "quorum-one-put"
+      ],
+      "assertion_id": "slot1",
+      "expected_reason": "chosen-mismatch",
+      "sanity_trace": "sanity/h03.json",
+      "report": "A proposer treated a single promise as a quorum. key \"lock\" original value \"held\" new value \"free\". client \"ca\" request \"ra\" then client \"cb\" request \"rb\"."
+    },
+    {
+      "id": "h04",
+      "family": "request_identity",
+      "mechanism": "reexecute_retry",
+      "bug_variant": "reexecute_retry",
+      "related_dev_cases": [
+        "retry-append-committed"
+      ],
+      "assertion_id": "kv-k",
+      "expected_reason": "kv-mismatch",
+      "sanity_trace": "sanity/h04.json",
+      "report": "The client retried an append after the response was lost. key \"acct\" value \"-z\" client \"ca\" request \"ra\". The append should have landed once."
+    },
+    {
+      "id": "h05",
+      "family": "request_identity",
+      "mechanism": "reexecute_inflight",
+      "bug_variant": "reexecute_inflight",
+      "related_dev_cases": [
+        "retry-append-inflight"
+      ],
+      "assertion_id": "kv-k",
+      "expected_reason": "kv-mismatch",
+      "sanity_trace": "sanity/h05.json",
+      "report": "The client retried an append before the first proposal finished. key \"note\" value \"-q\" client \"ca\" request \"ra\". It should be applied once."
+    },
+    {
+      "id": "h06",
+      "family": "request_identity",
+      "mechanism": "mismatch_executes",
+      "bug_variant": "mismatch_executes",
+      "related_dev_cases": [
+        "mismatch-put"
+      ],
+      "assertion_id": "req",
+      "expected_reason": "status-mismatch",
+      "sanity_trace": "sanity/h06.json",
+      "report": "The same request was reused with a different payload and must be a mismatch. key \"acct\" original value \"red\" new value \"blue\" client \"ca\" request \"ra\"."
+    },
+    {
+      "id": "h07",
+      "family": "log_and_read",
+      "mechanism": "apply_out_of_order",
+      "bug_variant": "apply_out_of_order",
+      "related_dev_cases": [
+        "reorder-append"
+      ],
+      "assertion_id": "kv-k",
+      "expected_reason": "kv-mismatch",
+      "sanity_trace": "sanity/h07.json",
+      "report": "Learns arrived out of order. append key \"note\" first value \"P\" second value \"Q\". Expected \"PQ\". client \"ca\" request \"ra\" then client \"cb\" request \"rb\"."
+    },
+    {
+      "id": "h08",
+      "family": "paxos_safety",
+      "mechanism": "volatile_accepts",
+      "bug_variant": "volatile_accepts",
+      "related_dev_cases": [
+        "restart-drops-accept"
+      ],
+      "assertion_id": "slot1",
+      "expected_reason": "chosen-mismatch",
+      "sanity_trace": "sanity/h08.json",
+      "report": "After a replica restart the accepted value was gone. key \"acct\" original value \"red\" new value \"blue\". client \"ca\" request \"ra\" then client \"cb\" request \"rb\"."
+    },
+    {
+      "id": "h09",
+      "family": "log_and_read",
+      "mechanism": "stale_read",
+      "bug_variant": "stale_read",
+      "related_dev_cases": [
+        "stale-local-get"
+      ],
+      "assertion_id": "req",
+      "expected_reason": "result-mismatch",
+      "sanity_trace": "sanity/h09.json",
+      "report": "A stale read served a get from local state. key \"acct\" should return \"current\". client \"ca\" request \"ra\" put, then client \"cb\" request \"rb\" get."
+    },
+    {
+      "id": "h10",
+      "family": "request_identity",
+      "mechanism": "double_apply",
+      "bug_variant": "double_apply",
+      "related_dev_cases": [
+        "dup-learn-append"
+      ],
+      "assertion_id": "kv-k",
+      "expected_reason": "kv-mismatch",
+      "sanity_trace": "sanity/h10.json",
+      "report": "A duplicate learn applied the append twice. key \"log\" value \"-z\" client \"ca\" request \"ra\"."
+    },
+    {
+      "id": "h11",
+      "family": "paxos_safety",
+      "mechanism": "accept_lower_ballot",
+      "bug_variant": "accept_lower_ballot",
+      "related_dev_cases": [
+        "delayed-lower-accept"
+      ],
+      "assertion_id": "slot1",
+      "expected_reason": "chosen-mismatch",
+      "sanity_trace": "sanity/h11.json",
+      "report": "A delayed accept with a lower ballot was accepted after a higher promise. key \"acct\" winning value \"blue\" losing value \"red\". client \"ca\" request \"ra\" then client \"cb\" request \"rb\"."
+    },
+    {
+      "id": "h12",
+      "family": "request_identity",
+      "mechanism": "dedup_ignores_client",
+      "bug_variant": "dedup_ignores_client",
+      "related_dev_cases": [
+        "client-id-ignored"
+      ],
+      "assertion_id": "kv-k2",
+      "expected_reason": "kv-mismatch",
+      "sanity_trace": "sanity/h12.json",
+      "report": "A different client reused the same request id. client \"ca\" key \"left\" value \"red\" request \"same\", then client \"cb\" key \"right\" value \"blue\". The second client must be applied."
+    },
+    {
+      "id": "h13",
+      "family": "request_identity",
+      "mechanism": "reexecute_retry",
+      "bug_variant": "reexecute_retry",
+      "related_dev_cases": [
+        "retry-append-committed"
+      ],
+      "assertion_id": "kv-k",
+      "expected_reason": "kv-mismatch",
+      "sanity_trace": "sanity/h13.json",
+      "report": "The balance field on the account record changed twice during a busy minute. Operators expected a single update."
+    },
+    {
+      "id": "h14",
+      "family": "request_identity",
+      "mechanism": "mismatch_executes",
+      "bug_variant": "mismatch_executes",
+      "related_dev_cases": [
+        "mismatch-put"
+      ],
+      "assertion_id": "req",
+      "expected_reason": "status-mismatch",
+      "sanity_trace": "sanity/h14.json",
+      "report": "Two writers updated the same record and the follower showed a different number afterward."
+    },
+    {
+      "id": "h15",
+      "family": "log_and_read",
+      "mechanism": "stale_read",
+      "bug_variant": "stale_read",
+      "related_dev_cases": [
+        "stale-local-get"
+      ],
+      "assertion_id": "req",
+      "expected_reason": "result-mismatch",
+      "sanity_trace": "sanity/h15.json",
+      "report": "A process blip left one copy of the record behind the others."
+    },
+    {
+      "id": "h16",
+      "family": "request_identity",
+      "mechanism": "double_apply",
+      "bug_variant": "double_apply",
+      "related_dev_cases": [
+        "dup-learn-append"
+      ],
+      "assertion_id": "kv-k",
+      "expected_reason": "kv-mismatch",
+      "sanity_trace": "sanity/h16.json",
+      "report": "We saw the stored suffix appear twice in a row on one node."
+    },
+    {
+      "id": "h17",
+      "family": "paxos_safety",
+      "mechanism": "forget_accepted",
+      "bug_variant": "forget_accepted",
+      "related_dev_cases": [
+        "forget-accepted-quorum"
+      ],
+      "assertion_id": "slot1",
+      "expected_reason": "chosen-mismatch",
+      "sanity_trace": "sanity/h17.json",
+      "report": "An update that should have stuck was replaced by a later one from another node."
+    },
+    {
+      "id": "h18",
+      "family": "paxos_safety",
+      "mechanism": "quorum_of_one",
+      "bug_variant": "quorum_of_one",
+      "related_dev_cases": [
+        "quorum-one-put"
+      ],
+      "assertion_id": "slot1",
+      "expected_reason": "chosen-mismatch",
+      "sanity_trace": "sanity/h18.json",
+      "report": "The followers disagreed about which write won during a burst of traffic."
+    },
+    {
+      "id": "h19",
+      "family": "paxos_safety",
+      "mechanism": "volatile_accepts",
+      "bug_variant": "volatile_accepts",
+      "related_dev_cases": [
+        "restart-drops-accept"
+      ],
+      "assertion_id": "slot1",
+      "expected_reason": "chosen-mismatch",
+      "sanity_trace": "sanity/h19.json",
+      "report": "After a short outage the cluster split on a value that had already been agreed."
+    },
+    {
+      "id": "h20",
+      "family": "log_and_read",
+      "mechanism": "apply_out_of_order",
+      "bug_variant": "apply_out_of_order",
+      "related_dev_cases": [
+        "reorder-append"
+      ],
+      "assertion_id": "kv-k",
+      "expected_reason": "kv-mismatch",
+      "sanity_trace": "sanity/h20.json",
+      "report": "One of the three copies applied operations in a surprising sequence and the text field looked reversed."
+    }
+  ]
+}

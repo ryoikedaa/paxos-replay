@@ -1,0 +1,18 @@
+{
+  "llm": false,
+  "description": "Smoke-test candidates for the scorer. Not model output.",
+  "cases": [
+    {
+      "id": "h04",
+      "candidate": "candidates/h04.json"
+    },
+    {
+      "id": "h10",
+      "candidate": "candidates/h10.json"
+    },
+    {
+      "id": "h12",
+      "candidate": "candidates/h12.json"
+    }
+  ]
+}

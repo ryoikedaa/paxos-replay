@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "id": "h01",
+  "bounds": {
+    "max_steps": 500,
+    "max_messages_per_step": 64
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "submit",
+      "client_id": "ca",
+      "request_id": "ra",
+      "leader": "r1",
+      "op": {
+        "type": "put",
+        "key": "acct",
+        "value": "red"
+      }
+    },
+    {
+      "seq": 2,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 3,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 4,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 5,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 6,
+      "type": "drop_all",
+      "select": {
+        "type": "learn"
+      }
+    },
+    {
+      "seq": 7,
+      "type": "submit",
+      "client_id": "cb",
+      "request_id": "rb",
+      "leader": "r3",
+      "op": {
+        "type": "put",
+        "key": "acct",
+        "value": "blue"
+      }
+    },
+    {
+      "seq": 8,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 9,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 10,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 11,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 12,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 13,
+      "type": "deliver_all"
+    }
+  ],
+  "expect": {
+    "assertions": [
+      {
+        "id": "slot1",
+        "type": "single_chosen",
+        "slot": 1,
+        "client_id": "ca",
+        "request_id": "ra",
+        "op": {
+          "type": "put",
+          "key": "acct",
+          "value": "red"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "h14",
+  "bounds": {
+    "max_steps": 500,
+    "max_messages_per_step": 64
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "submit",
+      "client_id": "ca",
+      "request_id": "ra",
+      "leader": "r1",
+      "op": {
+        "type": "put",
+        "key": "title",
+        "value": "north"
+      }
+    },
+    {
+      "seq": 2,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 3,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 4,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 5,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 6,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 7,
+      "type": "retry",
+      "client_id": "ca",
+      "request_id": "ra",
+      "leader": "r1",
+      "op": {
+        "type": "put",
+        "key": "title",
+        "value": "south"
+      }
+    },
+    {
+      "seq": 8,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 9,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 10,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 11,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 12,
+      "type": "deliver_all"
+    }
+  ],
+  "expect": {
+    "assertions": [
+      {
+        "id": "kv-k",
+        "type": "kv_equal",
+        "key": "title",
+        "value": "north"
+      },
+      {
+        "id": "req",
+        "type": "request_result",
+        "client_id": "ca",
+        "request_id": "ra",
+        "status": "mismatch"
+      }
+    ]
+  }
+}

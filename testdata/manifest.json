@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "suite": "dev",
+  "cases": [
+    {
+      "assertion_id": "slot1",
+      "bug": "Promises omit the previously accepted value, so the new proposer chooses a different command for the same slot.",
+      "bug_variant": "forget_accepted",
+      "expected_reason": "chosen-mismatch",
+      "family": "paxos_safety",
+      "id": "forget-accepted-quorum",
+      "mechanism": "forget_accepted",
+      "reference_variant": "reference",
+      "trace": "traces/forget-accepted-quorum.json",
+      "trigger": "A majority accepted put k=a and the learn messages were dropped. A higher ballot then ran for put k=b."
+    },
+    {
+      "assertion_id": "slot1",
+      "bug": "The promise hides the accepted value, and the new proposer overwrites it.",
+      "bug_variant": "forget_accepted",
+      "expected_reason": "chosen-mismatch",
+      "family": "paxos_safety",
+      "id": "forget-accepted-single",
+      "mechanism": "forget_accepted",
+      "reference_variant": "reference",
+      "trace": "traces/forget-accepted-single.json",
+      "trigger": "Only r1 has accepted put k=a. A higher ballot from r3 must adopt that value."
+    },
+    {
+      "assertion_id": "slot1",
+      "bug": "A proposer treats one promise as a quorum and keeps its own value instead of the previously accepted one.",
+      "bug_variant": "quorum_of_one",
+      "expected_reason": "chosen-mismatch",
+      "family": "paxos_safety",
+      "id": "quorum-one-put",
+      "mechanism": "quorum_of_one",
+      "reference_variant": "reference",
+      "trace": "traces/quorum-one-put.json",
+      "trigger": "put k=a is chosen by r1 and r3. r2 then collects its own promise before any promise that reports the accepted value."
+    },
+    {
+      "assertion_id": "kv-k",
+      "bug": "The leader appends again instead of returning the replicated result.",
+      "bug_variant": "reexecute_retry",
+      "expected_reason": "kv-mismatch",
+      "family": "request_identity",
+      "id": "retry-append-committed",
+      "mechanism": "reexecute_retry",
+      "reference_variant": "reference",
+      "trace": "traces/retry-append-committed.json",
+      "trigger": "An append commits, the client retries the same request id and payload, and the schedule delivers another full round."
+    },
+    {
+      "assertion_id": "kv-k",
+      "bug": "The leader queues a second copy of an in-flight request.",
+      "bug_variant": "reexecute_inflight",
+      "expected_reason": "kv-mismatch",
+      "family": "request_identity",
+      "id": "retry-append-inflight",
+      "mechanism": "reexecute_inflight",
+      "reference_variant": "reference",
+      "trace": "traces/retry-append-inflight.json",
+      "trigger": "The client retries an append before the first proposal has finished, and the schedule runs long enough to commit two slots."
+    },
+    {
+      "assertion_id": "req",
+      "bug": "The cluster executes the new payload instead of rejecting it.",
+      "bug_variant": "mismatch_executes",
+      "expected_reason": "status-mismatch",
+      "family": "request_identity",
+      "id": "mismatch-put",
+      "mechanism": "mismatch_executes",
+      "reference_variant": "reference",
+      "trace": "traces/mismatch-put.json",
+      "trigger": "A put commits, then the same client and request id is retried with a different value."
+    },
+    {
+      "assertion_id": "kv-k",
+      "bug": "A replica applies a chosen slot before the prefix is complete.",
+      "bug_variant": "apply_out_of_order",
+      "expected_reason": "kv-mismatch",
+      "family": "log_and_read",
+      "id": "reorder-append",
+      "mechanism": "apply_out_of_order",
+      "reference_variant": "reference",
+      "trace": "traces/reorder-append.json",
+      "trigger": "Slot 2 is learned before slot 1. The operations are appends, so apply order is visible."
+    },
+    {
+      "assertion_id": "slot1",
+      "bug": "Restart drops the accepted proposal, so the new majority does not see it.",
+      "bug_variant": "volatile_accepts",
+      "expected_reason": "chosen-mismatch",
+      "family": "paxos_safety",
+      "id": "restart-drops-accept",
+      "mechanism": "volatile_accepts",
+      "reference_variant": "reference",
+      "trace": "traces/restart-drops-accept.json",
+      "trigger": "r1 and r2 accept put k=a and r1 observes the quorum. Learns are dropped, r2 restarts, and r3 proposes put k=b to r2 and r3."
+    },
+    {
+      "assertion_id": "req",
+      "bug": "Get returns the replica's local map instead of taking a slot in the log.",
+      "bug_variant": "stale_read",
+      "expected_reason": "result-mismatch",
+      "family": "log_and_read",
+      "id": "stale-local-get",
+      "mechanism": "stale_read",
+      "reference_variant": "reference",
+      "trace": "traces/stale-local-get.json",
+      "trigger": "A put is learned by r1 and r2 only. A get is then submitted to r3, which has not applied it."
+    },
+    {
+      "assertion_id": "kv-k",
+      "bug": "Applying a learn is not idempotent, so the append runs twice on r2.",
+      "bug_variant": "double_apply",
+      "expected_reason": "kv-mismatch",
+      "family": "request_identity",
+      "id": "dup-learn-append",
+      "mechanism": "double_apply",
+      "reference_variant": "reference",
+      "trace": "traces/dup-learn-append.json",
+      "trigger": "An append commits, then a learn that was already delivered to r2 is duplicated and delivered again."
+    },
+    {
+      "assertion_id": "slot1",
+      "bug": "An acceptor accepts a ballot below the one it has already promised, so the stale value is also chosen.",
+      "bug_variant": "accept_lower_ballot",
+      "expected_reason": "chosen-mismatch",
+      "family": "paxos_safety",
+      "id": "delayed-lower-accept",
+      "mechanism": "accept_lower_ballot",
+      "reference_variant": "reference",
+      "trace": "traces/delayed-lower-accept.json",
+      "trigger": "Ballot 2 chooses put k=b. Stale ballot-1 promises and accepts are delivered afterward."
+    },
+    {
+      "assertion_id": "kv-k2",
+      "bug": "Dedup uses the request id alone, so the second client is treated as a mismatched retry and is not executed.",
+      "bug_variant": "dedup_ignores_client",
+      "expected_reason": "kv-mismatch",
+      "family": "request_identity",
+      "id": "client-id-ignored",
+      "mechanism": "dedup_ignores_client",
+      "reference_variant": "reference",
+      "trace": "traces/client-id-ignored.json",
+      "trigger": "c1 commits a put under request id same. c2 then submits a different put with the same request id."
+    }
+  ]
+}

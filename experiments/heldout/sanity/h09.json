@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "id": "h09",
+  "bounds": {
+    "max_steps": 500,
+    "max_messages_per_step": 64
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "submit",
+      "client_id": "ca",
+      "request_id": "ra",
+      "leader": "r1",
+      "op": {
+        "type": "put",
+        "key": "acct",
+        "value": "current"
+      }
+    },
+    {
+      "seq": 2,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 3,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 4,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 5,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 6,
+      "type": "deliver",
+      "select": {
+        "type": "learn",
+        "to": "r1"
+      }
+    },
+    {
+      "seq": 7,
+      "type": "deliver",
+      "select": {
+        "type": "learn",
+        "to": "r2"
+      }
+    },
+    {
+      "seq": 8,
+      "type": "drop_all",
+      "select": {
+        "type": "learn",
+        "to": "r3"
+      }
+    },
+    {
+      "seq": 9,
+      "type": "submit",
+      "client_id": "cb",
+      "request_id": "rb",
+      "leader": "r3",
+      "op": {
+        "type": "get",
+        "key": "acct"
+      }
+    },
+    {
+      "seq": 10,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 11,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 12,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 13,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 14,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 15,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 16,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 17,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 18,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 19,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 20,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 21,
+      "type": "deliver_all"
+    }
+  ],
+  "expect": {
+    "assertions": [
+      {
+        "id": "req",
+        "type": "request_result",
+        "value": "current",
+        "client_id": "cb",
+        "request_id": "rb",
+        "status": "ok"
+      }
+    ]
+  }
+}

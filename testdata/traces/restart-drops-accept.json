@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "id": "restart-drops-accept",
+  "bounds": {
+    "max_steps": 500,
+    "max_messages_per_step": 64
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "submit",
+      "client_id": "c1",
+      "request_id": "q1",
+      "leader": "r1",
+      "op": {
+        "type": "put",
+        "key": "k",
+        "value": "a"
+      }
+    },
+    {
+      "seq": 2,
+      "type": "deliver",
+      "select": {
+        "type": "prepare",
+        "to": "r1"
+      }
+    },
+    {
+      "seq": 3,
+      "type": "deliver",
+      "select": {
+        "type": "prepare",
+        "to": "r2"
+      }
+    },
+    {
+      "seq": 4,
+      "type": "drop_all",
+      "select": {
+        "type": "prepare",
+        "to": "r3"
+      }
+    },
+    {
+      "seq": 5,
+      "type": "deliver_all",
+      "select": {
+        "type": "promise"
+      }
+    },
+    {
+      "seq": 6,
+      "type": "deliver",
+      "select": {
+        "type": "accept",
+        "to": "r1"
+      }
+    },
+    {
+      "seq": 7,
+      "type": "deliver",
+      "select": {
+        "type": "accept",
+        "to": "r2"
+      }
+    },
+    {
+      "seq": 8,
+      "type": "drop_all",
+      "select": {
+        "type": "accept"
+      }
+    },
+    {
+      "seq": 9,
+      "type": "deliver_all",
+      "select": {
+        "type": "accepted"
+      }
+    },
+    {
+      "seq": 10,
+      "type": "drop_all",
+      "select": {
+        "type": "learn"
+      }
+    },
+    {
+      "seq": 11,
+      "type": "restart",
+      "actor": "r2"
+    },
+    {
+      "seq": 12,
+      "type": "submit",
+      "client_id": "c2",
+      "request_id": "q2",
+      "leader": "r3",
+      "op": {
+        "type": "put",
+        "key": "k",
+        "value": "b"
+      }
+    },
+    {
+      "seq": 13,
+      "type": "deliver",
+      "select": {
+        "type": "prepare",
+        "from": "r3",
+        "to": "r2"
+      }
+    },
+    {
+      "seq": 14,
+      "type": "deliver",
+      "select": {
+        "type": "prepare",
+        "from": "r3",
+        "to": "r3"
+      }
+    },
+    {
+      "seq": 15,
+      "type": "drop_all",
+      "select": {
+        "type": "prepare",
+        "to": "r1"
+      }
+    },
+    {
+      "seq": 16,
+      "type": "deliver_all",
+      "select": {
+        "type": "promise"
+      }
+    },
+    {
+      "seq": 17,
+      "type": "deliver",
+      "select": {
+        "type": "accept",
+        "to": "r2"
+      }
+    },
+    {
+      "seq": 18,
+      "type": "deliver",
+      "select": {
+        "type": "accept",
+        "to": "r3"
+      }
+    },
+    {
+      "seq": 19,
+      "type": "drop_all",
+      "select": {
+        "type": "accept"
+      }
+    },
+    {
+      "seq": 20,
+      "type": "deliver_all",
+      "select": {
+        "type": "accepted"
+      }
+    },
+    {
+      "seq": 21,
+      "type": "deliver_all",
+      "select": {
+        "type": "learn"
+      }
+    }
+  ],
+  "expect": {
+    "assertions": [
+      {
+        "id": "slot1",
+        "type": "single_chosen",
+        "slot": 1,
+        "client_id": "c1",
+        "request_id": "q1",
+        "op": {
+          "type": "put",
+          "key": "k",
+          "value": "a"
+        }
+      }
+    ]
+  }
+}

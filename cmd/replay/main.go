@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/ryoikedaa/paxos-failure-replay/internal/sim"
+	"github.com/ryoikedaa/paxos-failure-replay/internal/suite"
 	"github.com/ryoikedaa/paxos-failure-replay/internal/trace"
 	"github.com/ryoikedaa/paxos-failure-replay/internal/variant"
 	"github.com/ryoikedaa/paxos-failure-replay/internal/version"
@@ -22,13 +23,12 @@ func main() {
 	switch os.Args[1] {
 	case "replay":
 		os.Exit(cmdReplay(os.Args[2:]))
+	case "suite":
+		os.Exit(cmdSuite(os.Args[2:]))
 	case "-h", "--help", "help":
 		usage(os.Stdout)
 		os.Exit(0)
 	default:
-		if os.Args[1] == "suite" {
-			fmt.Fprintln(os.Stderr, "suite is not available in this build")
-		}
 		usage(os.Stderr)
 		os.Exit(4)
 	}
@@ -38,6 +38,7 @@ func usage(w io.Writer) {
 	fmt.Fprintf(w, "paxos-failure-replay %s\n", version.Version)
 	fmt.Fprintln(w, "usage:")
 	fmt.Fprintln(w, "  replay --trace <path> --variant <variant> [--json <path>] [--verbose]")
+	fmt.Fprintln(w, "  suite --manifest <path> --repeat <n> --json <path>")
 	fmt.Fprintln(w, "exit codes: 0 pass, 1 assertion failure, 2 invalid input, 3 step bound, 4 tooling error")
 }
 
@@ -114,6 +115,49 @@ func printHuman(res sim.Result, verbose bool) {
 	if verbose && res.Debug != "" {
 		fmt.Println(strings.TrimSpace(res.Debug))
 	}
+}
+
+func cmdSuite(args []string) int {
+	fs := flag.NewFlagSet("suite", flag.ContinueOnError)
+	fs.SetOutput(io.Discard)
+	manifestPath := fs.String("manifest", "", "path to the suite manifest")
+	repeat := fs.Int("repeat", 1, "fresh runs per trace and variant")
+	jsonPath := fs.String("json", "", "write the machine-readable report to this path")
+	if err := fs.Parse(args); err != nil {
+		fmt.Fprintln(os.Stderr, err.Error())
+		usage(os.Stderr)
+		return 4
+	}
+	if *manifestPath == "" || *jsonPath == "" {
+		fmt.Fprintln(os.Stderr, "suite requires --manifest and --json")
+		usage(os.Stderr)
+		return 4
+	}
+	m, dir, err := suite.Load(*manifestPath)
+	if err != nil {
+		fmt.Fprintf(os.Stdout, "result: invalid input\n%s\n", err.Error())
+		return 2
+	}
+	report, err := suite.Run(m, dir, strings.Join(os.Args, " "), *repeat)
+	if err != nil {
+		fmt.Fprintf(os.Stdout, "result: tooling error\n%s\n", err.Error())
+		return 4
+	}
+	fmt.Printf("suite: %s\ncases: %d\nrepeat: %d\npairs: %d/%d\n",
+		m.Suite, len(report.Cases), report.Repeat,
+		report.PairsBehavioralAndRepeatable, report.PairsTotal)
+	for _, c := range report.Cases {
+		fmt.Printf("%s: counted %d/%d behavioral %d stable %t\n",
+			c.ID, c.PairsCounted, report.Repeat, c.BehavioralPasses, c.DigestsStable)
+	}
+	if err := suite.WriteJSON(*jsonPath, report); err != nil {
+		fmt.Fprintln(os.Stderr, err.Error())
+		return 4
+	}
+	if report.PairsBehavioralAndRepeatable != report.PairsTotal {
+		return 1
+	}
+	return 0
 }
 
 func humanStatus(res sim.Result) string {

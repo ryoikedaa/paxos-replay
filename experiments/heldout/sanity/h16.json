@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "h16",
+  "bounds": {
+    "max_steps": 500,
+    "max_messages_per_step": 64
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "submit",
+      "client_id": "ca",
+      "request_id": "ra",
+      "leader": "r1",
+      "op": {
+        "type": "append",
+        "key": "suffix",
+        "value": "-1"
+      }
+    },
+    {
+      "seq": 2,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 3,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 4,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 5,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 6,
+      "type": "deliver_all"
+    },
+    {
+      "seq": 7,
+      "type": "duplicate",
+      "select": {
+        "type": "learn",
+        "from": "r1",
+        "to": "r2",
+        "slot": 1,
+        "archive": true
+      }
+    },
+    {
+      "seq": 8,
+      "type": "deliver",
+      "select": {
+        "type": "learn",
+        "from": "r1",
+        "to": "r2",
+        "slot": 1
+      }
+    }
+  ],
+  "expect": {
+    "assertions": [
+      {
+        "id": "kv-k",
+        "type": "kv_equal",
+        "key": "suffix",
+        "value": "-1"
+      }
+    ]
+  }
+}
